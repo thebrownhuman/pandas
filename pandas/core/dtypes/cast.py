@@ -71,6 +71,7 @@ from pandas.core.dtypes.dtypes import (
     DatetimeTZDtype,
     ExtensionDtype,
     IntervalDtype,
+    NumpyEADtype,
     PandasExtensionDtype,
     PeriodDtype,
     SparseDtype,
@@ -448,6 +449,8 @@ def ensure_dtype_can_hold_na(dtype: DtypeObj) -> DtypeObj:
     if isinstance(dtype, ExtensionDtype):
         if dtype._can_hold_na:
             return dtype
+        elif isinstance(dtype, NumpyEADtype):
+            return NumpyEADtype(ensure_dtype_can_hold_na(dtype.numpy_dtype))
         elif isinstance(dtype, IntervalDtype):
             # TODO(GH#45349): don't special-case IntervalDtype, allow
             #  overriding instead of returning object below.
